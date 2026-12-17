@@ -1,0 +1,37 @@
+:root{color-scheme:dark;--cream:#f3dfbd;--gold:#dca86c;--muted:#f2dab88c;--bg:#21160f}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream)}
+body{min-height:100svh;font-family:"DM Mono",monospace;overflow:hidden}
+button{font:inherit}
+.page{min-height:100svh;display:flex;flex-direction:column;padding:clamp(17px,3.2vw,40px);overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 43%,#88542f55 0%,#69412620 33%,transparent 63%),linear-gradient(145deg,#302014 0%,#21160f 56%,#17110d 100%)}
+.page:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+.topbar,.footer{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;color:#f2dab877;font-size:9px;letter-spacing:.2em}
+.sparkle{font-size:19px;color:var(--gold)}
+.stage{position:relative;z-index:1;flex:1;min-height:0;display:grid;place-items:center;isolation:isolate}
+.ambient-glow{position:absolute;width:min(78vw,760px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e6a9622b 0%,#bd804415 39%,transparent 70%);filter:blur(8px);animation:glow 7s ease-in-out infinite;pointer-events:none}
+.flower-wrap{position:absolute;inset:0;display:grid;place-items:center;transition:opacity 1.15s ease,transform 1.5s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.flower-wrap.dissolving{opacity:0;transform:scale(1.035);pointer-events:none}
+.flower{display:block;position:relative;width:auto;height:min(78svh,780px);max-width:min(72vw,680px);object-fit:contain;filter:drop-shadow(0 22px 34px #09060366);transform-origin:50% 78%;animation:flowerSway 7.4s ease-in-out infinite;user-select:none;-webkit-user-drag:none}
+.flower-caption{position:absolute;bottom:4.5%;left:0;right:0;margin:0;text-align:center;color:#f2dab899;font:italic 15px "Playfair Display",Georgia,serif;letter-spacing:.015em}
+#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.love-message{position:absolute;left:50%;top:50%;width:min(92%,580px);text-align:center;opacity:0;transform:translate(-50%,-44%) scale(.98);pointer-events:none;transition:opacity 1.2s ease,transform 1.2s ease}
+.love-message.visible{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.eyebrow{color:#ecc389b8;font-size:9px;letter-spacing:.25em}
+.love-message h1{margin:19px 0 12px;color:#f0d3a3;font:400 clamp(44px,8vw,88px)/1.04 "Playfair Display",Georgia,serif}
+.love-message h1 em{color:var(--gold);font-weight:400}
+.pixel-heart{display:inline-block;color:#e4a96d;font-size:22px;text-shadow:0 0 18px #e4a96d66;animation:heartBeat 2s ease-in-out infinite}
+.love-message p{margin:12px 0 0;color:#f2dab88c;font:italic 15px "Playfair Display",Georgia,serif}
+.controls{height:82px;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.hint{margin:0;color:#f1dab877;font-size:9px;letter-spacing:.15em;text-transform:uppercase;text-align:center}
+.action{border:1px solid #e6be7b77;border-radius:999px;color:#f1d8b0;background:#50301b59;font-size:10px;letter-spacing:.13em;padding:12px 20px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.action span{margin-left:7px;color:#e8bb7b}
+.action:hover{background:#b97f4533;border-color:#d8ad76;transform:translateY(-1px)}
+.action:focus-visible{outline:2px solid #e9bd7c;outline-offset:4px}
+.action[hidden]{display:none}
+.footer{gap:12px}
+@keyframes flowerSway{0%,100%{transform:translateY(3px) rotate(-1.05deg)}50%{transform:translateY(-3px) rotate(1.05deg)}}
+@keyframes glow{0%,100%{opacity:.68;transform:scale(.96)}50%{opacity:1;transform:scale(1.045)}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@media(max-width:600px){.page{padding:18px 16px}.topbar,.footer{font-size:8px;letter-spacing:.13em}.flower{height:min(72svh,690px);max-width:88vw}.flower-caption{bottom:5%;font-size:13px}.controls{height:88px}.eyebrow{font-size:8px}.love-message h1{font-size:clamp(45px,12vw,68px)}}
+@media(max-height:650px){.flower{height:68svh}.controls{height:72px}.flower-caption{bottom:2%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}

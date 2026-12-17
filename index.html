@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21160f">
+  <meta name="description" content="A little golden-hour moment, made just for you.">
+  <title>For You, Darling</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar" aria-label="Page header">
+      <span>A LITTLE SOMETHING FOR YOU</span><span class="sparkle" aria-hidden="true">✳</span>
+    </header>
+
+    <section class="stage" id="stage" aria-label="A flower becomes a love message">
+      <div class="ambient-glow" aria-hidden="true"></div>
+      <div class="flower-wrap" id="flowerWrap">
+        <img class="flower" id="flower" src="flower.webp" alt="A glowing peach-gold flower with a green stem and leaves" fetchpriority="high" draggable="false">
+        <p class="flower-caption">a little bloom, just for you</p>
+      </div>
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="love-message" id="loveMessage" aria-live="polite" aria-hidden="true">
+        <span class="eyebrow">FROM MY HEART TO YOURS</span>
+        <h1>I love you,<br><em>darling.</em></h1>
+        <span class="pixel-heart" aria-hidden="true">♥</span>
+        <p>in every little piece of me.</p>
+      </div>
+    </section>
+
+    <div class="controls">
+      <p class="hint" id="hint">take a little moment</p>
+      <button class="action" id="begin" type="button">Let it bloom <span aria-hidden="true">↗</span></button>
+      <button class="action" id="replay" type="button" hidden>Watch again <span aria-hidden="true">↻</span></button>
+    </div>
+
+    <footer class="footer"><span>MADE WITH LOVE</span><span>GOLDEN HOUR · ALWAYS</span></footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
